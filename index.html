@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" data-palette="noir" data-mode="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>תכשיטים</title>
+  <script>
+    // language: ?lang= → saved choice → browser languages → English; direction follows the language
+    (function () {
+      var L = ["he", "en", "ru", "ar"], h = document.documentElement, P = new URLSearchParams(location.search);
+      var q = P.get("lang"), s = null;
+      try { s = localStorage.getItem("siteLang"); } catch (e) {}
+      var nav = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""])
+        .map(function (x) { x = String(x).slice(0, 2).toLowerCase(); return x === "iw" ? "he" : x; })
+        .filter(function (x) { return L.indexOf(x) >= 0; })[0];
+      var l = [q, s, nav, "en"].filter(function (x) { return L.indexOf(x) >= 0; })[0];
+      if (q && L.indexOf(q) >= 0) try { localStorage.setItem("siteLang", q); } catch (e) {}
+      h.lang = l; h.dir = (l === "he" || l === "ar") ? "rtl" : "ltr";
+      h.dataset.palette = P.get("shop") === "smadar" ? "emerald" : "noir";
+      h.dataset.mode = localStorage.getItem("simpleMode") || "dark";
+      var m = localStorage.getItem("siteMotion");
+      h.dataset.motion = m || (matchMedia("(prefers-reduced-motion: reduce)").matches ? "off" : "on");
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Frank+Ruhl+Libre:wght@300;400;500&family=Assistant:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600&family=Noto+Sans+Arabic:wght@300;400;500;600&family=Noto+Naskh+Arabic:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip" href="#main" data-t="skip">דלג לתוכן</a>
+
+  <header class="header" id="header">
+    <div class="wrap header-row">
+      <a href="#main" class="logo" id="logo"></a>
+      <nav class="nav" data-ta="aria-label:mainNav" aria-label="ניווט ראשי">
+        <a href="#collection" data-t="navCollection">הקולקציה</a>
+        <a href="#bespoke" data-t="navBespoke">עיצוב אישי</a>
+        <a href="#about" data-t="navAbout">אודות</a>
+        <a href="#visit" data-t="navVisit">ביקור בחנות</a>
+      </nav>
+      <div class="header-end">
+        <a class="header-cta" id="headerCta" href="#visit"></a>
+        <div class="lang">
+          <label class="sr-only" for="langSel" data-t="langLabel">שפה</label>
+          <select id="langSel"></select>
+        </div>
+        <button class="mode" id="motionBtn" type="button" aria-pressed="false">
+          <svg class="i-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>
+          <svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+        </button>
+        <button class="mode" id="modeBtn" type="button" data-ta="aria-label:modeBtn" aria-label="מצב בהיר / כהה">
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg>
+        </button>
+        <a class="acct" id="acctBtn" href="admin.html" data-ta="aria-label:adminLogin" aria-label="כניסת מנהל">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20.5c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4"/></svg>
+          <span id="acctLabel"></span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- HERO -->
+    <section class="hero deep" id="hero" data-sparkle="55" aria-labelledby="heroTitle">
+      <div class="hero-media"><img id="heroImg" alt="" fetchpriority="high" /></div>
+      <div class="hero-shade"></div>
+      <div class="wrap hero-inner">
+        <p class="kicker he" id="heroKicker" data-t="tagline"></p>
+        <h1 class="foil" id="heroTitle" data-t="heroTitle"></h1>
+        <p class="hero-sub" data-t="heroText"></p>
+        <div class="actions">
+          <a class="btn btn-gold" href="#collection" data-t="toCollection">לצפייה בקולקציה</a>
+          <a class="btn btn-line" href="#visit" data-t="toVisit">תיאום פגישה בחנות</a>
+        </div>
+        <p class="hero-rating" id="heroRating"></p>
+      </div>
+      <a class="scroll-cue" href="#values" data-ta="aria-label:toContent" aria-label="גלילה לתוכן"><span></span></a>
+    </section>
+
+    <!-- VALUES -->
+    <section class="values deep" id="values" data-ta="aria-label:navAbout">
+      <div class="wrap values-grid">
+        <div><em aria-hidden="true">01</em><h2 data-t="v1h"></h2><p data-t="v1p"></p></div>
+        <div><em aria-hidden="true">02</em><h2 data-t="v2h"></h2><p data-t="v2p"></p></div>
+        <div><em aria-hidden="true">03</em><h2 data-t="v3h"></h2><p data-t="v3p"></p></div>
+        <div><em aria-hidden="true">04</em><h2 data-t="v4h"></h2><p data-t="v4p"></p></div>
+      </div>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section class="section" aria-labelledby="hCats">
+      <div class="wrap">
+        <div class="head-center">
+          <p class="kicker dark" lang="en" dir="ltr" aria-hidden="true">THE COLLECTIONS</p>
+          <h2 class="title" id="hCats" data-t="catsTitle"></h2>
+        </div>
+        <div class="cats" id="cats"></div>
+      </div>
+    </section>
+
+    <!-- COLLECTION -->
+    <section class="section section-cream" id="collection" aria-labelledby="hColl">
+      <div class="wrap">
+        <div class="head-split">
+          <div>
+            <p class="kicker dark" lang="en" dir="ltr" aria-hidden="true">SELECTED PIECES</p>
+            <h2 class="title" id="hColl" data-t="collection"></h2>
+          </div>
+          <div class="tabs" id="tabs" role="group" data-ta="aria-label:collection"></div>
+        </div>
+        <div class="grid" id="grid"></div>
+        <p class="vat" data-t="vat"></p>
+      </div>
+    </section>
+
+    <!-- BESPOKE -->
+    <section class="bespoke deep" id="bespoke" aria-labelledby="hBespoke">
+      <div class="bespoke-media" data-sparkle="35" data-focus="0.45,0.3"><img id="bespokeImg" alt="" data-ta="alt:bespokeAlt" loading="lazy" /></div>
+      <div class="bespoke-text">
+        <p class="kicker" lang="en" dir="ltr" aria-hidden="true">BESPOKE</p>
+        <h2 class="title foil" id="hBespoke" data-th="bespokeTitle"></h2>
+        <p class="lead" data-t="bespokeLead"></p>
+        <ol class="steps">
+          <li><b data-t="s1b"></b><span data-t="s1s"></span></li>
+          <li><b data-t="s2b"></b><span data-t="s2s"></span></li>
+          <li><b data-t="s3b"></b><span data-t="s3s"></span></li>
+          <li><b data-t="s4b"></b><span data-t="s4s"></span></li>
+        </ol>
+        <a class="btn btn-gold" id="bespokeCta" href="#visit"></a>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section" id="about" aria-labelledby="aboutTitle">
+      <div class="wrap about">
+        <div class="about-text">
+          <p class="kicker dark" lang="en" dir="ltr" aria-hidden="true">OUR HOUSE</p>
+          <h2 class="title" id="aboutTitle" data-t="aboutTitle"></h2>
+          <p class="lead" data-t="about"></p>
+          <dl class="facts">
+            <div><dt data-t="factRating"></dt><dd id="factRating"></dd></div>
+            <div><dt data-t="factReviews"></dt><dd id="factReviews"></dd></div>
+            <div><dt data-t="factOne"></dt><dd>1:1</dd></div>
+          </dl>
+        </div>
+        <div class="about-media"><img id="aboutImg" alt="" data-ta="alt:aboutAlt" loading="lazy" /></div>
+      </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section class="reviews deep" data-sparkle="45" aria-labelledby="score">
+      <div class="wrap reviews-inner">
+        <p class="kicker" lang="en" dir="ltr" aria-hidden="true">GOOGLE REVIEWS</p>
+        <h2 class="score foil" id="score"></h2>
+        <div class="score-stars" aria-hidden="true">★★★★★</div>
+        <p class="lead" id="scoreText"></p>
+        <a class="btn btn-line" id="reviewsLink" target="_blank" rel="noopener"><span data-t="reviewsLink"></span><span class="sr-only" data-t="newTab"></span></a>
+      </div>
+    </section>
+
+    <!-- VISIT -->
+    <section class="section" id="visit" aria-labelledby="hVisit">
+      <div class="wrap visit">
+        <div>
+          <p class="kicker dark" lang="en" dir="ltr" aria-hidden="true">VISIT US</p>
+          <h2 class="title" id="hVisit" data-th="visitTitle"></h2>
+          <p class="addr" data-t="address"></p>
+          <table class="hours" id="hours"><caption class="sr-only" data-t="hoursCap"></caption><tbody></tbody></table>
+          <div class="actions">
+            <a class="btn btn-dark" id="visitCall"></a>
+            <a class="btn btn-line" id="visitNav" target="_blank" rel="noopener"><span data-t="navTo"></span><span class="sr-only" data-t="newTab"></span></a>
+          </div>
+        </div>
+        <iframe class="map" id="map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section-cream" aria-labelledby="hFaq">
+      <div class="wrap faq">
+        <div>
+          <p class="kicker dark" lang="en" dir="ltr" aria-hidden="true">FAQ</p>
+          <h2 class="title" id="hFaq" data-t="faqTitle"></h2>
+        </div>
+        <div>
+          <details><summary data-t="q1"></summary><p data-t="a1"></p></details>
+          <details><summary data-t="q2"></summary><p data-t="a2"></p></details>
+          <details><summary data-t="q3"></summary><p data-t="a3"></p></details>
+          <details><summary data-t="q4"></summary><p data-t="a4"></p></details>
+          <details><summary data-t="q5"></summary><p data-t="a5"></p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer deep">
+    <div class="wrap footer-grid">
+      <div><div class="logo" id="footLogo"></div><p data-t="tagline"></p></div>
+      <div><h2 data-t="ftrVisit"></h2><p data-t="address"></p><p id="footHours"></p></div>
+      <div><h2 data-t="ftrContact"></h2><p><a id="footPhone"></a></p><p><a href="accessibility.html" data-t="a11yLink"></a></p></div>
+    </div>
+    <div class="wrap credit"><span data-t="legal"></span> · <a href="accessibility.html" data-t="a11yLink"></a></div>
+    <a class="fab" id="fab" data-ta="aria-label:fab" aria-label="יצירת קשר"></a>
+  </footer>
+
+  <dialog class="modal" id="modal" aria-labelledby="modalName">
+    <button class="modal-close" id="modalClose" type="button" data-ta="aria-label:close" aria-label="סגירה"><span aria-hidden="true">✕</span></button>
+    <div class="modal-grid">
+      <div class="modal-media"><img id="modalImg" alt="" /></div>
+      <div class="modal-body">
+        <p class="kicker dark he" id="modalCat"></p>
+        <h2 id="modalName"></h2>
+        <p class="modal-price" id="modalPrice"></p>
+        <ul class="specs" id="modalSpecs"></ul>
+        <a class="btn btn-dark btn-block" id="modalCta" href="#visit"></a>
+        <p class="note" data-t="modalNote"></p>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="data.js"></script>
+  <script src="brands.js"></script>
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+  <script src="sparkle.js"></script>
+</body>
+</html>
