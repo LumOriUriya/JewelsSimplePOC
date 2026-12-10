@@ -16,7 +16,7 @@
       var l = [q, s, nav, "en"].filter(function (x) { return L.indexOf(x) >= 0; })[0];
       h.lang = l; h.dir = (l === "he" || l === "ar") ? "rtl" : "ltr";
       h.dataset.mode = localStorage.getItem("simpleMode") || "dark";
-      h.dataset.palette = new URLSearchParams(location.search).get("shop") === "smadar" ? "emerald" : "noir";
+      h.dataset.palette = "noir";
     })();
   </script>
   <link href="fonts/accessibility.css" rel="stylesheet" />
@@ -59,7 +59,6 @@
   </main>
   <script src="data.js"></script>
   <script src="brands.js"></script>
-  <script src="prospects.js"></script>
   <script>
     // brand overrides saved by the admin panel (cached by the home page)
     var s = null;

@@ -17,7 +17,7 @@
       var l = [q, s, nav, "en"].filter(function (x) { return L.indexOf(x) >= 0; })[0];
       if (q && L.indexOf(q) >= 0) try { localStorage.setItem("siteLang", q); } catch (e) {}
       h.lang = l; h.dir = (l === "he" || l === "ar") ? "rtl" : "ltr";
-      h.dataset.palette = P.get("shop") === "smadar" ? "emerald" : "noir";
+      h.dataset.palette = "noir";
       h.dataset.mode = localStorage.getItem("simpleMode") || "dark";
       var m = localStorage.getItem("siteMotion");
       h.dataset.motion = m || (matchMedia("(prefers-reduced-motion: reduce)").matches ? "off" : "on");
@@ -73,7 +73,7 @@
           <a class="btn btn-gold" href="#collection" data-t="toCollection">לצפייה בקולקציה</a>
           <a class="btn btn-line" href="#visit" data-t="toVisit">תיאום פגישה בחנות</a>
         </div>
-        <p class="hero-rating" id="heroRating"></p>
+        <p class="hero-rating" id="heroRating" data-rating></p>
       </div>
       <a class="scroll-cue" href="#values" data-ta="aria-label:toContent" aria-label="גלילה לתוכן"><span></span></a>
     </section>
@@ -139,8 +139,8 @@
           <h2 class="title" id="aboutTitle" data-t="aboutTitle"></h2>
           <p class="lead" data-t="about"></p>
           <dl class="facts">
-            <div><dt data-t="factRating"></dt><dd id="factRating"></dd></div>
-            <div><dt data-t="factReviews"></dt><dd id="factReviews"></dd></div>
+            <div data-rating><dt data-t="factRating"></dt><dd id="factRating"></dd></div>
+            <div data-rating><dt data-t="factReviews"></dt><dd id="factReviews"></dd></div>
             <div><dt data-t="factOne"></dt><dd>1:1</dd></div>
           </dl>
         </div>
@@ -149,7 +149,7 @@
     </section>
 
     <!-- REVIEWS -->
-    <section class="reviews deep" data-sparkle="45" aria-labelledby="score">
+    <section class="reviews deep" data-sparkle="45" aria-labelledby="score" data-rating>
       <div class="wrap reviews-inner">
         <p class="kicker" lang="en" dir="ltr" aria-hidden="true">GOOGLE REVIEWS</p>
         <h2 class="score foil" id="score"></h2>
@@ -221,7 +221,6 @@
 
   <script src="data.js"></script>
   <script src="brands.js"></script>
-  <script src="prospects.js"></script>
   <script src="i18n.js"></script>
   <script src="app.js"></script>
   <script src="sparkle.js"></script>

@@ -378,3 +378,7 @@ html[lang="ru"] .hero h1 { font-size: clamp(2.2rem, 4.6vw, 4rem); }
 .header::before { content: ""; position: absolute; inset: 0 0 -40px; z-index: -1; pointer-events: none; background: linear-gradient(to bottom, color-mix(in srgb, var(--deep) 82%, transparent), transparent); transition: opacity .4s; }
 .header.solid::before { opacity: 0; }
 [data-mode="light"] .kicker:not(.he), [data-mode="light"] .steps li::before, [data-mode="light"] .values em { color: var(--gold-deep); }
+
+/* hidden always wins (rating spots of a brand without a rating, etc.) */
+[hidden] { display: none !important; }
+[data-mode="light"] #footLogo small { color: var(--gold-deep); }

@@ -56,12 +56,15 @@
     $("footLogo").setAttribute("aria-hidden", "true");
 
     const r = B.rating;
-    const revTxt = r.count ? t("reviewsN", { n: r.count }) : t("reviews");
-    $("heroRating").innerHTML = `<span class="stars" aria-hidden="true">★★★★★</span><span class="sr-only">${esc(t("ratingLabel", { v: r.value }))}</span><span aria-hidden="true"><b>${r.value.toFixed(1)}</b> ${esc(t("onGoogle"))}</span><span>· ${esc(revTxt)}</span>`;
-    $("factRating").textContent = r.value.toFixed(1);
-    $("factReviews").textContent = r.count ? r.count + "+" : "—";
-    $("score").innerHTML = `<span aria-hidden="true">${r.value.toFixed(1)}</span><span class="sr-only">${esc(t("ratingLabel", { v: r.value }))}</span>`;
-    $("scoreText").textContent = r.count ? t("scoreText", { n: r.count }) : t("scoreTextNoN");
+    document.querySelectorAll("[data-rating]").forEach((el) => (el.hidden = !r)); // no rating: hide every rating spot
+    if (r) {
+      const revTxt = r.count ? t("reviewsN", { n: r.count }) : t("reviews");
+      $("heroRating").innerHTML = `<span class="stars" aria-hidden="true">★★★★★</span><span class="sr-only">${esc(t("ratingLabel", { v: r.value }))}</span><span aria-hidden="true"><b>${r.value.toFixed(1)}</b> ${esc(t("onGoogle"))}</span><span>· ${esc(revTxt)}</span>`;
+      $("factRating").textContent = r.value.toFixed(1);
+      $("factReviews").textContent = r.count ? r.count + "+" : "—";
+      $("score").innerHTML = `<span aria-hidden="true">${r.value.toFixed(1)}</span><span class="sr-only">${esc(t("ratingLabel", { v: r.value }))}</span>`;
+      $("scoreText").textContent = r.count ? t("scoreText", { n: r.count }) : t("scoreTextNoN");
+    }
 
     const maps = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(B.mapsQuery);
     $("reviewsLink").href = maps; $("visitNav").href = maps;
