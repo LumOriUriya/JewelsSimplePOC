@@ -57,10 +57,10 @@
 
     const r = B.rating;
     const revTxt = r.count ? t("reviewsN", { n: r.count }) : t("reviews");
-    $("heroRating").innerHTML = `<span class="stars" aria-hidden="true">★★★★★</span><span class="sr-only">${esc(t("ratingLabel", { v: r.value }))}</span><span aria-hidden="true"><b>${r.value}</b> ${esc(t("onGoogle"))}</span><span>· ${esc(revTxt)}</span>`;
-    $("factRating").textContent = r.value;
+    $("heroRating").innerHTML = `<span class="stars" aria-hidden="true">★★★★★</span><span class="sr-only">${esc(t("ratingLabel", { v: r.value }))}</span><span aria-hidden="true"><b>${r.value.toFixed(1)}</b> ${esc(t("onGoogle"))}</span><span>· ${esc(revTxt)}</span>`;
+    $("factRating").textContent = r.value.toFixed(1);
     $("factReviews").textContent = r.count ? r.count + "+" : "—";
-    $("score").innerHTML = `<span aria-hidden="true">${r.value}</span><span class="sr-only">${esc(t("ratingLabel", { v: r.value }))}</span>`;
+    $("score").innerHTML = `<span aria-hidden="true">${r.value.toFixed(1)}</span><span class="sr-only">${esc(t("ratingLabel", { v: r.value }))}</span>`;
     $("scoreText").textContent = r.count ? t("scoreText", { n: r.count }) : t("scoreTextNoN");
 
     const maps = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(B.mapsQuery);
@@ -68,6 +68,7 @@
     $("map").src = "https://maps.google.com/maps?q=" + encodeURIComponent(B.mapsQuery) + "&output=embed&hl=" + (L === "he" ? "iw" : L);
     $("map").title = t("mapTitle");
     $("hours").tBodies[0].innerHTML = B.hours.map(([d, h]) => `<tr><th scope="row">${esc(t(d))}</th><td dir="ltr">${esc(h || t("closed"))}</td></tr>`).join("");
+    $("hours").hidden = !B.hours.length;
     $("footHours").textContent = B.hours.slice(0, 2).map(([d, h]) => `${t(d)} ${h}`).join(" · ");
     $("footPhone").href = telHref(); $("footPhone").innerHTML = phoneHtml();
 
@@ -199,6 +200,7 @@
 
   // ---------- catalog + settings from "LumOU DB" (this shop's schema); built-in data if unreachable ----------
   async function loadProducts() {
+    if (!B.schema) return render(); // demo brand without a database: built-in catalog
     try {
       const r = await fetch(`${window.DB.url}/rest/v1/products?select=*&active=eq.true&order=sort.asc,id.asc`, { headers: SB_HEAD });
       if (!r.ok) throw new Error(r.status);
@@ -208,6 +210,7 @@
     render();
   }
   async function loadSettings() {
+    if (!B.schema) return;
     try {
       const r = await fetch(`${window.DB.url}/rest/v1/settings?select=data&id=eq.1`, { headers: SB_HEAD });
       if (!r.ok) return; // no settings table yet: keep brands.js defaults
