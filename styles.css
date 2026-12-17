@@ -463,3 +463,6 @@ html[lang="he"] .kicker, html[lang="ar"] .kicker { letter-spacing: 0; }
   .menu-on .header :focus-visible { outline-color: var(--ink); box-shadow: 0 0 0 4px var(--bg); }
 }
 @media (max-width: 1000px) and (prefers-reduced-motion: reduce) { .menu { transform: none !important; } }
+
+/* hidden (space kept) until app.js has filled the text in: no layout shift on load */
+.js-wait .header-row, .js-wait .hero-inner { visibility: hidden; }

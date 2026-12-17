@@ -9,7 +9,7 @@
   const SB_HEAD = { apikey: window.DB.key, Authorization: `Bearer ${window.DB.key}`, "Accept-Profile": B.schema };
   const DEFAULT_LOGO = B.logo.img;
   root.dataset.palette = B.palette;
-  if (B.hero.full) $("hero").classList.add("hero-full");
+  $("hero").classList.toggle("hero-full", !!B.hero.full); // set in the HTML too (no layout shift)
 
   // ---------- brand settings from the admin panel (cached, refreshed from the DB) ----------
   function mergeSettings(s) {
@@ -92,12 +92,13 @@
     root.dataset.mode = mode;
     if (save) localStorage.setItem("simpleMode", mode);
     const h = B.hero[mode];
-    $("heroImg").src = h.img;
+    if ($("heroImg").getAttribute("src") !== h.img) $("heroImg").src = h.img; // the default is already in the HTML
     $("hero").dataset.focus = h.focus; $("hero").dataset.mfocus = h.mfocus;
     $("modeBtn").setAttribute("aria-pressed", String(mode === "dark"));
     dispatchEvent(new Event("themechange"));
   }
   applyMode(root.dataset.mode === "light" ? "light" : "dark", false);
+  root.classList.remove("js-wait");
   $("modeBtn").onclick = () => applyMode(root.dataset.mode === "dark" ? "light" : "dark", true);
 
   // ---------- motion: one button stops the sparkles, the gold shimmer and every animation ----------
@@ -163,7 +164,7 @@
         </div>
         <div class="card-info">
           <div><h3><button class="card-link" type="button"${heAttr(p)}>${esc(p.name)}</button></h3><p class="meta"${heAttr(p)}>${esc(p.metal)}${p.stone ? " · " + esc(p.stone) : ""}</p></div>
-          <span class="price">${ils(p.price)}</span>
+          <span class="price"><bdi dir="ltr">${ils(p.price)}</bdi></span>
         </div>
       </article>`).join("");
     observe();
@@ -184,10 +185,10 @@
     $("modalImg").src = p.img; $("modalImg").alt = p.name;
     $("modalCat").textContent = t(p.cat);
     $("modalName").textContent = p.name; p.he ? $("modalName").setAttribute("lang", "he") : $("modalName").removeAttribute("lang");
-    $("modalPrice").textContent = ils(p.price);
+    $("modalPrice").innerHTML = `<bdi dir="ltr">${esc(ils(p.price))}</bdi>`;
     $("modalSpecs").innerHTML = [[t("pdMetal"), p.metal], p.stone && [t("pdStones"), p.stone], [t("pdCert"), t("pdCertVal")], [t("pdAvail"), t("pdAvailVal")]]
       .filter(Boolean).map(([k, v]) => `<li><span>${esc(k)}</span><span>${esc(v)}</span></li>`).join("");
-    const ct = contact(t("waProduct", { p: p.name, price: ils(p.price) }));
+    const ct = contact(t("waProduct", { p: p.name, price: "\u2066" + ils(p.price) + "\u2069" }));
     setLink($("modalCta"), ct, ct.icon + esc(ct.label));
     modal.showModal();
   });
