@@ -50,9 +50,10 @@
     const keep = B.logo.keep && B.logo.img === DEFAULT_LOGO; // the default gold logo is shown as is
     const logoHtml = B.logo.img
       ? `<img class="${keep ? "keep" : "mono"}" src="${esc(B.logo.img)}" alt="" />`
-      : `<b class="foil">${esc(t("name"))}</b><small lang="en" dir="ltr">${esc(B.logo.text)}</small>`;
+      : `<b class="foil">${esc(t("name"))}</b><small lang="en" dir="ltr" aria-hidden="true">${esc(B.logo.text)}</small>`;
     [$("logo"), $("footLogo")].forEach((el) => { el.innerHTML = logoHtml; el.classList.toggle("has-img", !!B.logo.img); });
-    $("logo").setAttribute("aria-label", t("name"));
+    // text logo: its own words are the name (an aria-label would differ from the visible text); image logo: labelled
+    B.logo.img ? $("logo").setAttribute("aria-label", t("name")) : $("logo").removeAttribute("aria-label");
     $("footLogo").setAttribute("aria-hidden", "true");
 
     const r = B.rating;
@@ -68,8 +69,7 @@
 
     const maps = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(B.mapsQuery);
     $("reviewsLink").href = maps; $("visitNav").href = maps;
-    $("map").src = "https://maps.google.com/maps?q=" + encodeURIComponent(B.mapsQuery) + "&output=embed&hl=" + (L === "he" ? "iw" : L);
-    $("map").title = t("mapTitle");
+    $("map").href = maps; // a photo card that opens Google Maps (the embedded map rendered blank)
     $("hours").tBodies[0].innerHTML = B.hours.map(([d, h]) => `<tr><th scope="row">${esc(t(d))}</th><td dir="ltr">${esc(h || t("closed"))}</td></tr>`).join("");
     $("hours").hidden = !B.hours.length;
     $("footHours").textContent = B.hours.slice(0, 2).map(([d, h]) => `${t(d)} ${h}`).join(" · ");
@@ -130,6 +130,9 @@
     } catch (e) {}
   })();
 
+  // the floating contact button stays away from the hero's own buttons
+  new IntersectionObserver(([e]) => $("fab").classList.toggle("is-off", e.isIntersecting), { threshold: 0.35 }).observe($("hero"));
+
   // header turns solid after the hero
   const header = $("header");
   const onScroll = () => header.classList.toggle("solid", scrollY > innerHeight * 0.85);
@@ -139,7 +142,7 @@
   // ---------- categories ----------
   let cat = "all";
   $("cats").innerHTML = CATS.map((c) => `<a class="cat reveal" href="#collection" data-cat="${c}"><img src="${CAT_IMG[c]}" alt="" loading="lazy" />
-      <span class="cat-label"><span><small aria-hidden="true">${esc(t("catK_" + c))}</small><b>${esc(t(c))}</b></span><i aria-hidden="true">←</i></span></a>`).join("");
+      <span class="cat-label"><span><small>${esc(t("catK_" + c))}</small><b>${esc(t(c))}</b></span><i aria-hidden="true">←</i></span></a>`).join("");
   $("cats").addEventListener("click", (e) => { const a = e.target.closest(".cat"); if (a) { cat = a.dataset.cat; render(); } });
 
   // ---------- collection (catalog is in Hebrew; translations by id from brands.js) ----------

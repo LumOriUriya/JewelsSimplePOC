@@ -20,7 +20,8 @@
     })();
   </script>
   <link href="fonts/accessibility.css" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="favicon.svg?v=1" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css?v=2" />
   <style>
     .doc-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.4rem 5vw; background: var(--deep); color: var(--on-deep); }
     .doc-top a { text-decoration: underline; text-underline-offset: 3px; }
@@ -58,7 +59,7 @@
     <p><a id="tel"></a></p>
   </main>
   <script src="data.js"></script>
-  <script src="brands.js"></script>
+  <script src="brands.js?v=2"></script>
   <script>
     // brand overrides saved by the admin panel (cached by the home page)
     var s = null;
@@ -72,7 +73,7 @@
       }
     } catch (e) {}
   </script>
-  <script src="i18n.js"></script>
+  <script src="i18n.js?v=2"></script>
   <script>
     (function () {
       var I = I18N, t = I.t, B = BRAND, $ = function (id) { return document.getElementById(id); };
