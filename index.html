@@ -30,7 +30,7 @@
   <link href="fonts/index.css" rel="stylesheet" />
   <link rel="icon" href="favicon.svg?v=1" type="image/svg+xml" />
   <link rel="preload" as="image" href="img/hero-couple.jpg" fetchpriority="high" />
-  <link rel="stylesheet" href="styles.css?v=4" />
+  <link rel="stylesheet" href="styles.css?v=20261218a" />
 </head>
 <body>
   <a class="skip" href="#main" data-t="skip">דלג לתוכן</a>
@@ -130,14 +130,15 @@
         <p class="kicker he" data-t="kBespoke"></p>
         <h2 class="title foil" id="hBespoke" data-th="bespokeTitle"></h2>
         <p class="lead" data-t="bespokeLead"></p>
-        <ol class="steps">
-          <li><b data-t="s1b"></b><span data-t="s1s"></span></li>
-          <li><b data-t="s2b"></b><span data-t="s2s"></span></li>
-          <li><b data-t="s3b"></b><span data-t="s3s"></span></li>
-          <li><b data-t="s4b"></b><span data-t="s4s"></span></li>
+        <ol class="steps" data-ta="aria-label:stepsLabel">
+          <li><i class="step-dot" aria-hidden="true"></i><span class="step-no" aria-hidden="true">01</span><b data-t="s1b"></b><span class="step-s" data-t="s1s"></span></li>
+          <li><i class="step-dot" aria-hidden="true"></i><span class="step-no" aria-hidden="true">02</span><b data-t="s2b"></b><span class="step-s" data-t="s2s"></span></li>
+          <li><i class="step-dot" aria-hidden="true"></i><span class="step-no" aria-hidden="true">03</span><b data-t="s3b"></b><span class="step-s" data-t="s3s"></span></li>
+          <li><i class="step-dot" aria-hidden="true"></i><span class="step-no" aria-hidden="true">04</span><b data-t="s4b"></b><span class="step-s" data-t="s4s"></span></li>
         </ol>
         <a class="btn btn-gold" id="bespokeCta" href="#visit"></a>
       </div>
+      <svg class="lead-lines" id="leadLines" aria-hidden="true"></svg>
     </section>
 
     <!-- ABOUT -->
@@ -150,9 +151,6 @@
           <dl class="facts">
             <div data-rating><dt data-t="factRating"></dt><dd id="factRating"></dd></div>
             <div data-rating><dt data-t="factReviews"></dt><dd id="factReviews"></dd></div>
-            <div><dt data-t="factGold"></dt><dd lang="en" dir="ltr">14K · 18K</dd></div>
-            <div><dt data-t="factOne"></dt><dd>1:1</dd></div>
-            <div><dt data-t="factWork"></dt><dd class="word" data-t="factWorkDd"></dd></div>
           </dl>
         </div>
         <div class="about-media"><img id="aboutImg" alt="" data-ta="alt:aboutAlt" loading="lazy" /></div>
@@ -211,8 +209,7 @@
   <footer class="footer deep">
     <div class="wrap footer-grid">
       <div><div class="logo" id="footLogo"></div><p data-t="tagline"></p></div>
-      <div><h2 data-t="ftrVisit"></h2><p data-t="address"></p><p id="footHours"></p></div>
-      <div><h2 data-t="ftrContact"></h2><p><a id="footPhone"></a></p><p><a href="accessibility.html" data-t="a11yLink"></a></p></div>
+      <div class="foot-visit"><h2 data-t="ftrHoursH"></h2><p id="footHours"></p><a class="btn btn-line foot-book" id="footBook" href="#visit"></a></div>
     </div>
     <div class="wrap credit"><span data-t="legal"></span> · <a href="accessibility.html" data-t="a11yLink"></a></div>
     <a class="fab" id="fab" data-ta="aria-label:fab" aria-label="יצירת קשר"></a>
@@ -233,10 +230,31 @@
     </div>
   </dialog>
 
-  <script src="data.js?v=2"></script>
-  <script src="brands.js?v=2"></script>
-  <script src="i18n.js?v=2"></script>
-  <script src="app.js?v=3"></script>
+  <!-- VISIT FORM: every "book a visit" button opens it; sends on WhatsApp once the admin sets a number, nothing is stored -->
+  <dialog class="modal book" id="book" aria-labelledby="bookTitle">
+    <button class="modal-close" id="bookClose" type="button" data-ta="aria-label:close" aria-label="סגירה"><span aria-hidden="true">✕</span></button>
+    <div class="book-body">
+      <h2 id="bookTitle" data-t="bookTitle"></h2>
+      <p class="book-lead" data-t="bookLead"></p>
+      <form id="bookForm">
+        <label class="fld"><span data-t="bookName"></span><input id="bookNameIn" name="name" autocomplete="name" required maxlength="60" /></label>
+        <div class="fld-row">
+          <label class="fld"><span data-t="bookDate"></span><input id="bookDate" name="day" type="date" required /></label>
+          <label class="fld"><span data-t="bookTime"></span><select id="bookTimeSel" name="time"><option value="1" data-t="bookMorning"></option><option value="2" data-t="bookNoon"></option><option value="3" data-t="bookEvening"></option></select></label>
+        </div>
+        <label class="fld"><span data-t="bookTopic"></span><select id="bookTopicSel" name="topic"><option value="1" data-t="bookT1"></option><option value="2" data-t="bookT2"></option><option value="3" data-t="bookT3"></option><option value="4" data-t="bookT4"></option><option value="5" data-t="bookT5"></option></select></label>
+        <label class="fld"><span data-t="bookNote"></span><textarea id="bookNoteIn" name="note" rows="2" maxlength="300"></textarea></label>
+        <button class="btn btn-dark btn-block" type="submit"><span id="bookSendLabel" data-t="bookSend"></span></button>
+        <p class="note" data-t="bookPrivacy"></p>
+      </form>
+      <p class="book-done" id="bookDone" tabindex="-1" role="status" hidden data-t="bookDemo"></p>
+    </div>
+  </dialog>
+
+  <script src="data.js?v=20261218a"></script>
+  <script src="brands.js?v=20261218a"></script>
+  <script src="i18n.js?v=20261218a"></script>
+  <script src="app.js?v=20261218a"></script>
   <script src="sparkle.js?v=2"></script>
   <script src="menu.js?v=1"></script>
 </body>

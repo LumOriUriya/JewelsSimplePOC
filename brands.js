@@ -10,7 +10,7 @@ window.BRANDS = {
     palette: "noir",           // black + gold
     // keep: the default logo is gold and is shown as is; an uploaded logo is treated as one-colour (white on dark)
     logo: { img: "", text: "JEWELRY" },
-    phone: "03-000-0000",
+    phone: "",                 // demo: no phone anywhere (no tel: links); visits are booked through the form
     whatsapp: "",              // international format, e.g. 972501234567; empty = phone call
     mapsQuery: "תל אביב",
     rating: null,
@@ -24,7 +24,7 @@ window.BRANDS = {
     images: { bespoke: "img/dark4.jpg", about: "img/store1.jpg" },
     text: {
       he: {
-        name: "חנות תכשיטים", short: "חנות תכשיטים", address: "רחוב הדוגמה 1, תל אביב", street: "רחוב הדוגמה 1", city: "תל אביב",
+        name: "חנות תכשיטים", short: "חנות תכשיטים", address: "תל אביב", street: "", city: "תל אביב",
         tagline: "תכשיטי זהב ויהלומים בתל אביב",
         heroTitle: "זהב אמיתי.\nלרגעים שנשארים.",
         heroText: "טבעות אירוסין, טבעות נישואין ותכשיטי זהב ויהלומים, נבחרים ביד, עם ייעוץ אישי בחנות.",
@@ -32,7 +32,7 @@ window.BRANDS = {
         a11yContact: "צוות החנות",
       },
       en: {
-        name: "Jewelry Store", short: "Jewelry Store", address: "1 Example St., Tel Aviv", street: "1 Example St.", city: "Tel Aviv",
+        name: "Jewelry Store", short: "Jewelry Store", address: "Tel Aviv", street: "", city: "Tel Aviv",
         tagline: "Gold and diamond jewelry in Tel Aviv",
         heroTitle: "Real gold.\nFor the moments that stay.",
         heroText: "Engagement rings, wedding bands and gold and diamond jewelry, hand-picked, with personal advice in store.",
@@ -40,7 +40,7 @@ window.BRANDS = {
         a11yContact: "The store team",
       },
       ru: {
-        name: "Ювелирный магазин", short: "Ювелирный магазин", address: "ул. Примерная 1, Тель-Авив", street: "ул. Примерная 1", city: "Тель-Авив",
+        name: "Ювелирный магазин", short: "Ювелирный магазин", address: "Тель-Авив", street: "", city: "Тель-Авив",
         tagline: "Украшения из золота и бриллиантов в Тель-Авиве",
         heroTitle: "Настоящее золото.\nДля моментов, которые остаются.",
         heroText: "Помолвочные и обручальные кольца, украшения из золота и бриллиантов, подобранные вручную, с личной консультацией в магазине.",
@@ -48,7 +48,7 @@ window.BRANDS = {
         a11yContact: "Команда магазина",
       },
       ar: {
-        name: "متجر مجوهرات", short: "متجر مجوهرات", address: "شارع المثال 1، تل أبيب", street: "شارع المثال 1", city: "تل أبيب",
+        name: "متجر مجوهرات", short: "متجر مجوهرات", address: "تل أبيب", street: "", city: "تل أبيب",
         tagline: "مجوهرات ذهب وألماس في تل أبيب",
         heroTitle: "ذهب حقيقي.\nللّحظات التي تبقى.",
         heroText: "خواتم خطوبة وزفاف ومجوهرات ذهب وألماس، مختارة بعناية، مع استشارة شخصية في المتجر.",

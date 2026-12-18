@@ -16,11 +16,11 @@
     if (!s) return;
     if (s.logo_img) B.logo.img = s.logo_img;
     if (s.logo_text) B.logo.text = s.logo_text;
-    if (s.phone) B.phone = s.phone;
+    // demo: no phone is shown anywhere (no tel: links), so a phone in the settings is ignored
     if (s.whatsapp !== undefined && s.whatsapp !== null) B.whatsapp = String(s.whatsapp).replace(/\D/g, "");
     for (const [lg, o] of Object.entries(s.text || {})) {
       B.text[lg] = B.text[lg] || {};
-      for (const [k, v] of Object.entries(o || {})) if (v) B.text[lg][k] = v;
+      for (const [k, v] of Object.entries(o || {})) if (v && !(/^(address|street)$/.test(k) && /example|sample|הדוגמה|דוגמה|примерн|المثال/i.test(v))) B.text[lg][k] = v;
     }
   }
   try { mergeSettings(JSON.parse(localStorage.getItem(`brand:${B.id}`) || "null")); } catch (e) {}
@@ -30,18 +30,15 @@
   $("langSel").onchange = (e) => I.set(e.target.value);
 
   // ---------- contact (WhatsApp if configured, otherwise phone) ----------
-  const WA = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3Z"/></svg>';
-  const PHONE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>';
-  const telHref = () => "tel:" + B.phone.replace(/\D/g, "");
-  const contact = (text) => B.whatsapp
-    ? { href: `https://wa.me/${B.whatsapp}?text=${encodeURIComponent(text)}`, label: t("ctaWa"), icon: WA, wa: true }
-    : { href: telHref(), label: t("ctaCall"), icon: PHONE, wa: false };
+  const CAL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="1"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>';
+  // no phone on the demo: every contact button opens the visit form (which sends on WhatsApp once the admin sets a number)
+  const contact = () => ({ href: "#visit", label: t("bookBtn"), icon: CAL, wa: false, book: true });
   const NEWTAB = () => `<span class="sr-only"> ${esc(t("newTab"))}</span>`;
   function setLink(el, c, html) {
     el.href = c.href; el.innerHTML = html + (c.wa ? NEWTAB() : "");
+    if (c.book) el.dataset.book = ""; else delete el.dataset.book;
     if (c.wa) { el.target = "_blank"; el.rel = "noopener"; } else el.removeAttribute("target");
   }
-  const phoneHtml = () => `<span dir="ltr">${esc(B.phone)}</span>`;
 
   // ---------- brand: logo, text, contact, rating ----------
   function renderBrand() {
@@ -73,14 +70,12 @@
     $("hours").tBodies[0].innerHTML = B.hours.map(([d, h]) => `<tr><th scope="row">${esc(t(d))}</th><td dir="ltr">${esc(h || t("closed"))}</td></tr>`).join("");
     $("hours").hidden = !B.hours.length;
     $("footHours").textContent = B.hours.slice(0, 2).map(([d, h]) => `${t(d)} ${h}`).join(" · ");
-    $("footPhone").href = telHref(); $("footPhone").innerHTML = phoneHtml();
-
-    const general = contact(t("waGeneral"));
-    setLink($("headerCta"), general, B.whatsapp ? esc(t("headerWa")) : phoneHtml());
+    const general = contact();
+    setLink($("headerCta"), general, `<span>${esc(t("bookBtn"))}</span>`);
     setLink($("visitCall"), general, general.icon + esc(general.label));
-    setLink($("bespokeCta"), contact(t("waBespoke")), esc(t("bespokeCta")));
-    setLink($("fab"), general, general.icon);
-    $("fab").classList.toggle("wa", general.wa);
+    setLink($("footBook"), general, esc(general.label));
+    setLink($("bespokeCta"), general, esc(t("bespokeCta"))); $("bespokeCta").dataset.topic = "3";
+    setLink($("fab"), general, general.icon); $("fab").setAttribute("aria-label", t("bookBtn"));
     // internal pages keep the chosen shop
     document.querySelectorAll('a[href^="accessibility.html"]').forEach((a) => (a.href = "accessibility.html?shop=" + encodeURIComponent(B.id)));
   }
@@ -155,8 +150,9 @@
   const heAttr = (p) => (p.he ? ' lang="he" dir="rtl"' : "");
   function render() {
     $("tabs").innerHTML = ["all", ...CATS].map((id) => `<button class="tab${id === cat ? " on" : ""}" type="button" data-id="${id}" aria-pressed="${id === cat}">${esc(t(id))}</button>`).join("");
-    $("grid").innerHTML = products.filter((p) => cat === "all" || p.cat === cat).map((p) => `
-      <article class="card reveal" data-id="${p.id}">
+    const list = products.filter((p) => cat === "all" || p.cat === cat);
+    $("grid").innerHTML = list.map((p, i) => `
+      <article class="card reveal${list.length >= 3 && i === list.length - 1 && (list.length - 3) % 3 === 1 ? " solo" : ""}" data-id="${p.id}">
         <div class="card-media">
           ${p.tag ? `<span class="card-tag"${heAttr(p)}>${esc(p.tag)}</span>` : ""}
           <img src="${esc(p.img)}" alt="" loading="lazy" />
@@ -167,6 +163,7 @@
           <span class="price"><bdi dir="ltr">${ils(p.price)}</bdi></span>
         </div>
       </article>`).join("");
+    $("grid").classList.toggle("asym", list.length >= 3); // one large piece, two stacked beside it, then rows of three
     observe();
   }
   $("tabs").addEventListener("click", (e) => {
@@ -188,8 +185,9 @@
     $("modalPrice").innerHTML = `<bdi dir="ltr">${esc(ils(p.price))}</bdi>`;
     $("modalSpecs").innerHTML = [[t("pdMetal"), p.metal], p.stone && [t("pdStones"), p.stone], [t("pdCert"), t("pdCertVal")], [t("pdAvail"), t("pdAvailVal")]]
       .filter(Boolean).map(([k, v]) => `<li><span>${esc(k)}</span><span>${esc(v)}</span></li>`).join("");
-    const ct = contact(t("waProduct", { p: p.name, price: "\u2066" + ils(p.price) + "\u2069" }));
-    setLink($("modalCta"), ct, ct.icon + esc(ct.label));
+    const ct = contact();
+    setLink($("modalCta"), ct, ct.icon + esc(t("fitCta")));
+    $("modalCta").dataset.topic = "4"; $("modalCta").dataset.piece = p.name;
     modal.showModal();
   });
   $("modalClose").onclick = () => modal.close();
@@ -229,4 +227,89 @@
   }
   render();
   loadProducts(); loadSettings();
+
+  // ---------- visit form: opened by every "book a visit" button; WhatsApp when the admin set a number, a demo note otherwise ----------
+  const book = $("book"), bookForm = $("bookForm");
+  let bookOpener = null;
+  const today = new Date(); today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+  $("bookDate").min = today.toISOString().slice(0, 10);
+  function openBook(topic, piece, from) {
+    bookOpener = from || document.activeElement;
+    if (modal.open) modal.close();
+    bookForm.hidden = false; $("bookDone").hidden = true;
+    if (topic) $("bookTopicSel").value = topic;
+    $("bookNoteIn").value = piece ? t("bookAbout", { p: piece }) : $("bookNoteIn").value;
+    $("bookSendLabel").textContent = t(B.whatsapp ? "bookSendWa" : "bookSend");
+    book.showModal();
+    $("bookNameIn").focus();
+  }
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("[data-book]");
+    if (!a) return;
+    e.preventDefault();
+    if (root.classList.contains("menu-on")) document.querySelector(".menu-btn")?.click();
+    openBook(a.dataset.topic, a.dataset.piece, a);
+  });
+  $("bookClose").onclick = () => book.close();
+  book.addEventListener("click", (e) => { if (e.target === book) book.close(); });
+  book.addEventListener("close", () => { if (bookOpener && document.contains(bookOpener) && bookOpener.offsetParent) bookOpener.focus(); });
+  bookForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const sel = (id) => { const x = $(id); return x.options[x.selectedIndex].text; };
+    const d = $("bookDate").value ? new Date($("bookDate").value + "T12:00:00").toLocaleDateString(L === "ar" ? "ar-EG" : L, { weekday: "long", day: "numeric", month: "long" }) : "—";
+    if (B.whatsapp) {
+      const msg = t("waBook", { n: $("bookNameIn").value.trim(), d, t: sel("bookTimeSel"), s: sel("bookTopicSel"), note: $("bookNoteIn").value.trim() });
+      window.open(`https://wa.me/${B.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+      book.close();
+    } else { bookForm.hidden = true; $("bookDone").hidden = false; $("bookDone").focus(); } // demo: nothing is sent or stored
+  });
+
+  // ---------- process: numbered steps, a dot stepper and leader lines from each step to the ring ----------
+  const bes = $("bespoke"), steps = [...document.querySelectorAll(".steps li")], lead = $("leadLines"), bImg = $("bespokeImg");
+  const ANCH = [[0.72, 0.42], [0.54, 0.24], [0.33, 0.58], [0.27, 0.73]]; // ring parts in dark4.jpg: setting, centre stone, baguette band, polished shank
+  function drawLeads() {
+    if (!lead || !bImg.naturalWidth) return;
+    const R = bes.getBoundingClientRect(), mr = bImg.getBoundingClientRect();
+    if (mr.width < 10 || matchMedia("(max-width: 1000px)").matches) { lead.innerHTML = ""; return; }
+    // the image is object-fit: cover, centred: map photo fractions to screen
+    const iw = bImg.naturalWidth, ih = bImg.naturalHeight, sc = Math.max(mr.width / iw, mr.height / ih);
+    const ox = mr.left + (mr.width - iw * sc) / 2, oy = mr.top + (mr.height - ih * sc) / 2;
+    const rtl = document.documentElement.dir === "rtl";
+    const edge = rtl ? mr.left : mr.right; // the image edge next to the text column
+    lead.setAttribute("viewBox", `0 0 ${R.width} ${R.height}`);
+    lead.innerHTML = steps.map((li, i) => {
+      const dot = li.querySelector(".step-dot").getBoundingClientRect();
+      const sx = (rtl ? dot.left - 6 : dot.right + 6) - R.left, sy = dot.top + dot.height / 2 - R.top;
+      const ax = ox + ANCH[i][0] * iw * sc - R.left, ay = oy + ANCH[i][1] * ih * sc - R.top;
+      const ex = edge - R.left + (rtl ? 1 : -1) * 28;
+      const len = Math.abs(ex - sx) + Math.hypot(ax - ex, ay - sy);
+      return `<polyline points="${sx.toFixed(1)},${sy.toFixed(1)} ${ex.toFixed(1)},${sy.toFixed(1)} ${ax.toFixed(1)},${ay.toFixed(1)}" style="--len:${len.toFixed(0)};--d:${i * 0.22}s"/><circle cx="${ax.toFixed(1)}" cy="${ay.toFixed(1)}" r="3.5" style="--d:${i * 0.22 + 0.5}s"/>`;
+    }).join("");
+  }
+  if (lead) {
+    bImg.complete ? drawLeads() : bImg.addEventListener("load", drawLeads);
+    addEventListener("resize", drawLeads);
+    if (document.fonts) document.fonts.ready.then(drawLeads);
+    new IntersectionObserver(([e]) => { if (e.isIntersecting) { drawLeads(); bes.classList.add("drawn"); } }, { threshold: 0.35 }).observe(bes);
+  }
+
+  // ---------- hero headline: the words fill one after another, once ----------
+  (function heroWords() {
+    const h = $("heroTitle");
+    if (!h || h.querySelector(".hw")) return;
+    let i = 0;
+    h.innerHTML = h.textContent.split(/(\s+)/).map((w) => (/^\s*$/.test(w) ? w : `<span class="hw" style="--i:${i++}">${esc(w)}</span>`)).join("");
+    if (root.dataset.motion !== "off") h.classList.add("fill");
+  })();
+})();
+
+// a newer deploy (version.json) reloads the page once, so nobody keeps seeing a cached build
+(function () {
+  if (!window.BUILD || !window.fetch) return;
+  fetch("version.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (v) {
+    if (!v || !v.build || v.build <= window.BUILD) return;
+    var k = "build:" + location.pathname;
+    try { if (sessionStorage.getItem(k) === v.build) return; sessionStorage.setItem(k, v.build); } catch (e) { return; }
+    location.reload();
+  }).catch(function () {});
 })();

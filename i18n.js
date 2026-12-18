@@ -174,6 +174,48 @@
     },
   };
 
+  // upgrade 2026-12-18: booking form (no phone on the demo), numbered process, leader lines
+  Object.assign(STR.he, {
+    bookBtn: "תיאום ביקור", bookTitle: "תיאום ביקור בחנות", bookLead: "בחרו יום ושעה, ונשמור לכם זמן לייעוץ ומדידה.",
+    bookName: "שם", bookDate: "יום מועדף", bookTime: "שעה", bookMorning: "בוקר, 9:30–12:00", bookNoon: "צהריים, 12:00–16:00", bookEvening: "ערב, 16:00–19:30",
+    bookTopic: "על מה נדבר?", bookT1: "טבעת אירוסין", bookT2: "טבעות נישואין", bookT3: "עיצוב אישי", bookT4: "תכשיט מהקולקציה", bookT5: "תיקון או הגדלה",
+    bookNote: "הערה (לא חובה)", bookSend: "שליחת בקשה", bookSendWa: "שליחה בוואטסאפ", bookPrivacy: "הפרטים משמשים רק לתיאום הביקור.",
+    bookDemo: "תודה! זה אתר הדגמה, ולכן הבקשה לא נשלחה ולא נשמרה. באתר של החנות היא תגיע ישירות לוואטסאפ של החנות.",
+    bookAbout: "לגבי: {p}", waBook: "שלום {name}, אשמח לתאם ביקור.\nשם: {n}\nיום: {d}\nשעה: {t}\nנושא: {s}\n{note}",
+    fitCta: "תיאום מדידה בחנות", stepsLabel: "ארבעה שלבים", ftrHoursH: "שעות פתיחה",
+    a11yContactNoPhone: "נתקלתם בקושי? נשמח לעזור ולתקן. איש קשר לנגישות: {contact}, בחנות או בטופס תיאום הביקור באתר. אנו משיבים לפניות בתוך 5 ימי עסקים.",
+  });
+  Object.assign(STR.en, {
+    bookBtn: "Book a visit", bookTitle: "Book a store visit", bookLead: "Pick a day and a time, and we will keep it for advice and a fitting.",
+    bookName: "Name", bookDate: "Preferred day", bookTime: "Time", bookMorning: "Morning, 9:30–12:00", bookNoon: "Midday, 12:00–16:00", bookEvening: "Evening, 16:00–19:30",
+    bookTopic: "What is it about?", bookT1: "Engagement ring", bookT2: "Wedding bands", bookT3: "Bespoke design", bookT4: "A piece from the collection", bookT5: "Repair or resizing",
+    bookNote: "Note (optional)", bookSend: "Send request", bookSendWa: "Send on WhatsApp", bookPrivacy: "Your details are used only to arrange the visit.",
+    bookDemo: "Thank you! This is a demo site, so the request was not sent or saved. On the store's own site it goes straight to the store's WhatsApp.",
+    bookAbout: "About: {p}", waBook: "Hello {name}, I would like to book a visit.\nName: {n}\nDay: {d}\nTime: {t}\nTopic: {s}\n{note}",
+    fitCta: "Book a fitting in store", stepsLabel: "Four steps", ftrHoursH: "Opening hours",
+    a11yContactNoPhone: "Having difficulty? We will gladly help and fix it. Accessibility contact: {contact}, in store or through the visit form on this site. We reply within 5 business days.",
+  });
+  Object.assign(STR.ru, {
+    bookBtn: "Записаться на визит", bookTitle: "Запись на визит в магазин", bookLead: "Выберите день и время, и мы оставим его для консультации и примерки.",
+    bookName: "Имя", bookDate: "Удобный день", bookTime: "Время", bookMorning: "Утро, 9:30–12:00", bookNoon: "День, 12:00–16:00", bookEvening: "Вечер, 16:00–19:30",
+    bookTopic: "Тема визита", bookT1: "Помолвочное кольцо", bookT2: "Обручальные кольца", bookT3: "Индивидуальный дизайн", bookT4: "Украшение из коллекции", bookT5: "Ремонт или подгонка",
+    bookNote: "Комментарий (необязательно)", bookSend: "Отправить заявку", bookSendWa: "Отправить в WhatsApp", bookPrivacy: "Данные используются только для записи на визит.",
+    bookDemo: "Спасибо! Это демонстрационный сайт, поэтому заявка не отправлена и не сохранена. На сайте магазина она придёт прямо в WhatsApp магазина.",
+    bookAbout: "Украшение: {p}", waBook: "Здравствуйте, {name}! Хочу записаться на визит.\nИмя: {n}\nДень: {d}\nВремя: {t}\nТема: {s}\n{note}",
+    fitCta: "Записаться на примерку", stepsLabel: "Четыре шага", ftrHoursH: "Часы работы",
+    a11yContactNoPhone: "Столкнулись с трудностью? Мы поможем и исправим. Контакт по доступности: {contact}, в магазине или через форму записи на сайте. Отвечаем в течение 5 рабочих дней.",
+  });
+  Object.assign(STR.ar, {
+    bookBtn: "حجز زيارة", bookTitle: "حجز زيارة للمتجر", bookLead: "اختاروا اليوم والوقت، ونحجز لكم موعدًا للاستشارة والقياس.",
+    bookName: "الاسم", bookDate: "اليوم المفضل", bookTime: "الوقت", bookMorning: "صباحًا، 9:30–12:00", bookNoon: "ظهرًا، 12:00–16:00", bookEvening: "مساءً، 16:00–19:30",
+    bookTopic: "موضوع الزيارة", bookT1: "خاتم خطوبة", bookT2: "خواتم زفاف", bookT3: "تصميم خاص", bookT4: "قطعة من المجموعة", bookT5: "تصليح أو تعديل مقاس",
+    bookNote: "ملاحظة (اختياري)", bookSend: "إرسال الطلب", bookSendWa: "إرسال عبر واتساب", bookPrivacy: "تُستخدم بياناتكم لتنسيق الزيارة فقط.",
+    bookDemo: "شكرًا! هذا موقع تجريبي، لذلك لم يُرسَل الطلب ولم يُحفظ. في موقع المتجر يصل الطلب مباشرة إلى واتساب المتجر.",
+    bookAbout: "بخصوص: {p}", waBook: "مرحبًا {name}، أود حجز زيارة.\nالاسم: {n}\nاليوم: {d}\nالوقت: {t}\nالموضوع: {s}\n{note}",
+    fitCta: "حجز موعد للقياس في المتجر", stepsLabel: "أربع خطوات", ftrHoursH: "ساعات العمل",
+    a11yContactNoPhone: "واجهتم صعوبة؟ يسعدنا المساعدة والتصحيح. المسؤول عن الإتاحة: {contact}، في المتجر أو عبر نموذج حجز الزيارة في الموقع. نرد على الطلبات خلال 5 أيام عمل.",
+  });
+
   const B = window.BRAND, LANGS = B.langs;
   const lang = document.documentElement.lang; // set by the inline script in <head>
   const LRI = "⁦", PDI = "⁩"; // keep phone numbers left-to-right inside RTL text
