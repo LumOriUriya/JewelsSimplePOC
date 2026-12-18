@@ -569,3 +569,5 @@ h1, h2, h3 { text-wrap: balance; }
 @media (max-width: 1000px) {
   .hero-full .hero-shade { background: linear-gradient(to top, var(--deep) 0 54%, color-mix(in srgb, var(--deep) 70%, transparent) 64%, transparent 80%), linear-gradient(to bottom, color-mix(in srgb, var(--deep) 45%, transparent), transparent 16%); }
 }
+.steps .step-no { font-family: var(--en-serif); font-style: italic; color: var(--gold); font-size: 1.3rem; font-weight: 400; }
+[data-mode="light"] .steps .step-no { color: var(--gold-deep); }
